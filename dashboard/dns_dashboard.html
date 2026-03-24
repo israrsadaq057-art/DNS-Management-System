@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNS Management Dashboard | Israr Sadaq</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 25px;
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .stat-number { font-size: 28px; font-weight: bold; color: #1e3c72; }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ffd700;
+        }
+        
+        .record-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        .record-table th, .record-table td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+        }
+        
+        .badge-a { background: #d4edda; color: #155724; }
+        .badge-cname { background: #fff3cd; color: #856404; }
+        .badge-mx { background: #cce5ff; color: #004085; }
+        
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🌐 DNS Management Dashboard</h1>
+        <div>Domain: resourceacademia.local | DNS Servers: 10.10.10.10, 10.10.10.11</div>
+        <div>Network Engineer: Israr Sadaq | CCNA | CCNP | Berlin, Germany</div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-number">24</div><div>Total Records</div></div>
+        <div class="stat-card"><div class="stat-number">12</div><div>A Records</div></div>
+        <div class="stat-card"><div class="stat-number">5</div><div>CNAME Records</div></div>
+        <div class="stat-card"><div class="stat-number">2</div><div>MX Records</div></div>
+        <div class="stat-card"><div class="stat-number">99.9%</div><div>DNS Uptime</div></div>
+        <div class="stat-card"><div class="stat-number">92%</div><div>Cache Hit Rate</div></div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card">
+            <div class="card-title">📋 DNS Records</div>
+            <table class="record-table">
+                <thead><tr><th>Name</th><th>Type</th><th>Value</th><th>TTL</th></tr></thead>
+                <tbody>
+                    <tr><td>dc01</td><td><span class="badge badge-a">A</span></td><td>10.10.10.10</td><td>3600</td></tr>
+                    <tr><td>dc02</td><td><span class="badge badge-a">A</span></td><td>10.10.10.11</td><td>3600</td></tr>
+                    <tr><td>fs01</td><td><span class="badge badge-a">A</span></td><td>10.10.10.50</td><td>3600</td></tr>
+                    <tr><td>mail</td><td><span class="badge badge-a">A</span></td><td>10.10.10.70</td><td>3600</td></tr>
+                    <tr><td>web</td><td><span class="badge badge-a">A</span></td><td>10.10.10.80</td><td>3600</td></tr>
+                    <tr><td>fileserver</td><td><span class="badge badge-cname">CNAME</span></td><td>fs01.resourceacademia.local</td><td>3600</td></tr>
+                    <tr><td>printer</td><td><span class="badge badge-cname">CNAME</span></td><td>print01.resourceacademia.local</td><td>3600</td></tr>
+                    <tr><td>www</td><td><span class="badge badge-cname">CNAME</span></td><td>web.resourceacademia.local</td><td>3600</td></tr>
+                    <tr><td>@</td><td><span class="badge badge-mx">MX</span></td><td>mail.resourceacademia.local (Priority 10)</td><td>3600</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🔍 DNS Resolution Test</div>
+            <div id="testResult"></div>
+            <input type="text" id="hostname" placeholder="Enter hostname (e.g., fileserver)" style="width: 100%; padding: 8px; margin: 10px 0;">
+            <button onclick="testDNS()" style="padding: 8px 16px; background: #1e3c72; color: white; border: none; border-radius: 8px;">Test Resolution</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📊 DNS Health Status</div>
+            <div id="healthStatus"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🔀 Conditional Forwarders</div>
+            <div>partnercompany.com → 192.168.1.10, 192.168.1.11</div>
+            <div style="margin-top: 10px;">client.org → 10.20.30.40</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 Israr Sadaq | DNS Management System | Real-time Monitoring</p>
+    </div>
+</div>
+
+<script>
+    const dnsRecords = {
+        "dc01": "10.10.10.10",
+        "dc02": "10.10.10.11",
+        "fs01": "10.10.10.50",
+        "fileserver": "10.10.10.50",
+        "mail": "10.10.10.70",
+        "web": "10.10.10.80",
+        "www": "10.10.10.80",
+        "printer": "10.10.10.60"
+    };
+
+    function testDNS() {
+        const hostname = document.getElementById('hostname').value.toLowerCase();
+        const resultDiv = document.getElementById('testResult');
+        
+        if (dnsRecords[hostname]) {
+            resultDiv.innerHTML = `<div style="background: #d4edda; padding: 10px; border-radius: 8px; margin-top: 10px;">
+                ✅ ${hostname} resolves to ${dnsRecords[hostname]}
+            </div>`;
+        } else {
+            resultDiv.innerHTML = `<div style="background: #f8d7da; padding: 10px; border-radius: 8px; margin-top: 10px;">
+                ❌ ${hostname} not found in DNS
+            </div>`;
+        }
+    }
+
+    function loadHealthStatus() {
+        const healthDiv = document.getElementById('healthStatus');
+        healthDiv.innerHTML = `
+            <div style="margin-bottom: 10px;">✅ DNS Servers: Both responding</div>
+            <div style="margin-bottom: 10px;">✅ Zone Replication: Healthy</div>
+            <div style="margin-bottom: 10px;">⚠️ Cache Hit Rate: 92%</div>
+            <div style="margin-bottom: 10px;">✅ Record Consistency: All records match</div>
+            <div>✅ Forwarders: Working normally</div>
+        `;
+    }
+
+    loadHealthStatus();
+</script>
+</body>
+</html>

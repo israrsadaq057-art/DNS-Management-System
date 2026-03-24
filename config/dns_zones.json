@@ -1,0 +1,128 @@
+{
+  "domain": "resourceacademia.local",
+  "forward_lookup_zone": {
+    "name": "resourceacademia.local",
+    "records": [
+      {
+        "type": "A",
+        "name": "dc01",
+        "ip": "10.10.10.10",
+        "description": "Primary Domain Controller"
+      },
+      {
+        "type": "A",
+        "name": "dc02",
+        "ip": "10.10.10.11",
+        "description": "Secondary Domain Controller"
+      },
+      {
+        "type": "A",
+        "name": "fs01",
+        "ip": "10.10.10.50",
+        "description": "File Server"
+      },
+      {
+        "type": "A",
+        "name": "print01",
+        "ip": "10.10.10.60",
+        "description": "Print Server"
+      },
+      {
+        "type": "A",
+        "name": "mail",
+        "ip": "10.10.10.70",
+        "description": "Mail Server"
+      },
+      {
+        "type": "A",
+        "name": "web",
+        "ip": "10.10.10.80",
+        "description": "Web Server"
+      },
+      {
+        "type": "A",
+        "name": "sql",
+        "ip": "10.10.10.90",
+        "description": "Database Server"
+      },
+      {
+        "type": "A",
+        "name": "backup",
+        "ip": "10.10.10.100",
+        "description": "Backup Server"
+      },
+      {
+        "type": "CNAME",
+        "name": "fileserver",
+        "alias": "fs01.resourceacademia.local",
+        "description": "Alias for file server"
+      },
+      {
+        "type": "CNAME",
+        "name": "printer",
+        "alias": "print01.resourceacademia.local",
+        "description": "Alias for print server"
+      },
+      {
+        "type": "CNAME",
+        "name": "www",
+        "alias": "web.resourceacademia.local",
+        "description": "Web server alias"
+      },
+      {
+        "type": "MX",
+        "name": "@",
+        "exchange": "mail.resourceacademia.local",
+        "priority": 10,
+        "description": "Mail exchanger"
+      },
+      {
+        "type": "TXT",
+        "name": "@",
+        "text": "v=spf1 ip4:10.10.10.70 include:spf.protection.outlook.com -all",
+        "description": "SPF record for email"
+      },
+      {
+        "type": "SRV",
+        "name": "_ldap._tcp",
+        "target": "dc01.resourceacademia.local",
+        "port": 389,
+        "priority": 0,
+        "weight": 100,
+        "description": "LDAP service location"
+      }
+    ]
+  },
+  "reverse_lookup_zone": {
+    "name": "10.10.10.in-addr.arpa",
+    "records": [
+      {
+        "ip": "10.10.10.10",
+        "name": "dc01.resourceacademia.local"
+      },
+      {
+        "ip": "10.10.10.11",
+        "name": "dc02.resourceacademia.local"
+      },
+      {
+        "ip": "10.10.10.50",
+        "name": "fs01.resourceacademia.local"
+      },
+      {
+        "ip": "10.10.10.60",
+        "name": "print01.resourceacademia.local"
+      },
+      {
+        "ip": "10.10.10.70",
+        "name": "mail.resourceacademia.local"
+      }
+    ]
+  },
+  "conditional_forwarders": [
+    {
+      "domain": "partnercompany.com",
+      "dns_servers": ["192.168.1.10", "192.168.1.11"],
+      "description": "Partner company DNS resolution"
+    }
+  ]
+}
